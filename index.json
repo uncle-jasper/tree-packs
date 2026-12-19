@@ -40,6 +40,14 @@
       "file": "packs/pacific.tree-pack.json",
       "description": "Sand, sea glass, kelp and open water.",
       "swatches": ["#ddd5c6", "#cce0dc", "#2c4d50", "#0f2630", "#15241f", "#070d16"]
+    },
+    {
+      "id": "desktop-95",
+      "name": "Desktop '95",
+      "version": "1.0.0",
+      "file": "packs/desktop-95.tree-pack.json",
+      "description": "Window grey, teal desktops, title-bar navy and sticky notes.",
+      "swatches": ["#ffffff", "#c0c0c0", "#008080", "#000080", "#8a9ce8", "#ffffcc"]
     }
   ]
 }
