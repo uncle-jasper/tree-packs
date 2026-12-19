@@ -18,7 +18,7 @@ This repo is Dan's pack studio and the shelf the apps install from. Theme packs 
 | `FORMAT.md` | The pack format, version 1. The contract with the apps. Changing it means changing the apps, so don't, without Dan and an app plan. |
 | `packs/<id>.tree-pack.json` | One file per pack |
 | `index.json` | The shelf listing the apps read. Every pack in `packs/` is listed, with matching name, version, description and swatches. |
-| `scripts/check.mjs` | Checks every pack and the index against the format. No dependencies. |
+| `scripts/check.mjs` | Checks every pack and the index against the format. Give it a file name to check one draft. No dependencies. |
 | `drafts/` | Packs in progress. Not on the shelf: `index.json` and the apps never see this folder. Move a pack to `packs/` when Dan approves it. |
 
 ## Making a pack
@@ -55,7 +55,7 @@ Change the file, raise `version` (patch for color tweaks, minor for new themes o
 | Los Angeles `los-angeles` | june gloom, griffith park, dodger blue, malibu sunset, **downtown skyline**, century city | Dan's LA, morning into night, most palettes from his photos. june gloom, griffith park, dodger blue plain (dodger blue is #004B85, a step darker than the official #005A9C, Dan's pick); malibu sunset: red sky wash from the top, gold from the bottom; downtown skyline: amber city glow from the bottom; century city: tungsten glow from the top | 1.0.0 |
 | Pacific `pacific` | low tide, sea glass, shallows, **open water**, kelp forest, the deep | Beach to the deep, every grey leaning aqua. low tide is the one warm theme, tied back by its sea-glass accent. sea glass took four tries: Dan found the first too close to Classic's sage; bluer steps read as sky; final is the original nudged half a step toward green-blue. shallows: sunlight wash from the top; the deep: marine snow (tiny, faint, slow `snow` particles, off by default). Others plain | 1.0.0 |
 
-**In progress:** Desktop '95 `desktop-95` (`drafts/`), '90s Windows and Mac desktops, waiting on the bevel, title bar and screensaver effects. Yokosuka '86 `yokosuka-86` (`drafts/`), Dan's Shenmue pack, set aside to pick up again. Quiet `quiet` (`drafts/`), minimal plain themes, on hold. See "Drafts" below.
+**In progress:** Desktop '95 `desktop-95` (`drafts/`), '90s Windows and Mac desktops. Its effects are built (Tree 2.1, Ginkgo 2.1, plugin 2.1), not yet released; the pack waits for Dan's look in the apps. Yokosuka '86 `yokosuka-86` (`drafts/`), Dan's Shenmue pack, set aside to pick up again. Quiet `quiet` (`drafts/`), minimal plain themes, on hold. See "Drafts" below.
 
 Built into the apps, not here: **Classic** (parchment, paper, ash, sage, dark, moss, slate, custom 1–3) and, for now, **Retro** (game boy, moonwalker, terminal with crt, amber crt, doogie journal). Retro moves here once the effects can do everything its themes need.
 
@@ -69,19 +69,9 @@ Retro's looks are drawn by each app's own code today. These effects would let Re
 - **CRT screen shape**: the curved-screen edges and brighter rim of the CRT look.
 - **Phosphor bloom**: a softer, wider glow than `glow`, for moonwalker and the CRT themes. May turn out to be `glow` with a larger range.
 
-For Desktop '95 (Dan: "so good", wants it requested):
-
-- **Bevels**: hard Windows 95-style 3D edges on the app's frame, never on the writing. Raised: the window frame and the bar buttons (save, open, split). Sunken: each writing pane, sitting in a surface-colored frame a few pixels wide; the file tab; the status bar, split into small sunken fields. Square corners while it's on. Each edge is 1px, two deep. A theme gives three colors: `light` (the top-left edge), `shadow` (inner bottom-right) and `dark` (outer bottom-right). Possible shape: `{ "type": "bevel", "light": "#ffffff", "shadow": "#808080", "dark": "#000000" }`. Mock-up (bevels switch): https://claude.ai/artifact/96ddy8QSQsX14odXnkKni5
-  - **Chunky scrollbars** go with it (Dan asked): wide grey scrollbars with a raised thumb, raised arrow buttons at each end and the checkered track, in the bevel's colors. Today a pack can only mark a theme `light` for light scrollbars.
-  - **Grey scrollbars**: optional scrollbar colors (face, the three edges, arrows) for a theme whose frame color would hide them. desktop and title bar use the classic grey set, behind a switch, on.
-  - Defaults for Desktop '95: bevels on for the four Windows themes, off for periwinkle and stickies (System 7 was flat; keeps the pack's plain themes).
-  - Needs a `FORMAT.md` addition and one update in each app. May also help Retro later.
-- **Title bar**: the top bar (file name, save, open, split) becomes a window title bar, with its own colors so the theme's palette stays as it is. Dan loves it. Two styles: **Windows**, the file name bold white on the bar color, save, open and split as small raised grey buttons like the window controls; **Mac**, horizontal pinstripes in a darker shade of the bar color, the file name centered on a plain patch. The status bar stays as it is. Windows themes offer a choice, **off / '95 flat / '98 fade**, '95 flat by default (Dan's pick) (fading left to right into a second color, `#1084d0` on all four); Dan wants that choice. That needs a choice switch, which the format doesn't have yet (switches are on/off). Mac themes: off / on. Colors in the preview: navy `#000080` (title bar: `#00006a`) for Windows, stripes `#a9a9b4` (periwinkle) and `#c9c27a` (stickies) for Mac.
-- **Starfield screensaver**: Dan loves it. When nobody has typed, tapped or moved the mouse for a while, the screen fades to black and white pixel stars fly out from the center. Any key or touch brings the writing back; that first key shouldn't type. It must be **switchable**, with a **delay the person sets** before it starts (an app setting, say 1, 2, 5, 10 or 15 minutes). Probably a `stars` style for `particles` plus an "only when idle" setting. Holds still under reduced motion. It covers the writing, but only while nobody is writing: an exception to "never over the writing" that Dan approved. Runs at a **chunky 15 frames a second**, like the old PCs (Dan asked for the stutter; the preview compares 10 and smooth). Desktop '95: on by default, on all six themes (one shared switch), 5 minutes by default.
+**Built** for Desktop '95 (Tree 2.1, Ginkgo 2.1, plugin 2.1; see `FORMAT.md`): `bevel`, `scrollbars`, `titlebar` with choice switches (off / '95 flat / '98 fade), and the `screensaver` (stars, 1–15 minute delay set in each app, 5 by default; one switch for the whole pack). Also the "newer version" note: a pack using effects an app doesn't know shows "This pack has effects from a newer version. Update to see them." once, under the theme row. In the plugin, bevels and the title bar are each note's frame only (Dan's choice); the screensaver covers the whole window.
 
 Not an effect, but app behavior Dan wants:
-
-- **"Update for the full look" note**: when a theme uses an effect the app doesn't know, the app says so once per pack, in one quiet line on the Packs screen or under the theme row ("This pack has effects from a newer version of Tree. Update to see them."), not a dialog. The theme still loads with its colors, as today. An app can only do this from the version that adds it, so it should ship in the same update as the effects above; it then covers every future effect too.
 
 - **Background light switch**: one switch in each app's settings that turns off every `light` effect (spots and streaks) in every pack, whatever the pack says. Backgrounds only: text glow, particles, sheen and overlays stay as they are, since the distracting ones already have their own switches. No pack or format change needed.
 
@@ -98,7 +88,7 @@ Not an effect, but app behavior Dan wants:
 - **periwinkle**: the Mac wallpaper `#8a9ce8` as the page, platinum bars, black lines.
 - **stickies**: note yellow `#ffffcc`, black lines.
 
-Windows themes draw lines in bevel grey, Mac themes in black. Dropped: platinum (too close to Classic), eggplant (not from the screenshots), simpletext. Waiting on the **Bevels**, **Title bar** and **Starfield screensaver** effect requests: notepad and dialog only really work with bevels, so the pack waits for them. Each theme's bevel and title-bar colors are in the preview. Title bar defaults to '95 flat (Mac themes: pinstripes on). Screensaver: on, all six themes, one shared switch, 5-minute default delay (Dan agreed).
+Windows themes draw lines in bevel grey, Mac themes in black. Dropped: platinum (too close to Classic), eggplant (not from the screenshots), simpletext. The bevel, title bar and screensaver effects are in the draft (0.2.0), with the colors from the preview: Windows bevels `#ffffff`/`#808080`/`#000000` (desktop `#4a4ad8`/`#000048`/`#000000`, title bar `#3e3ec8`/`#00003c`/`#000000`, both with grey scrollbars on), Mac bevels off (periwinkle `#ffffff`/`#999999`/`#000000`, stickies `#ffffee`/`#b3ab5c`/`#000000`). Check one draft with `node scripts/check.mjs drafts/desktop-95.tree-pack.json`. Title bar defaults to '95 flat (Mac themes: pinstripes on). Screensaver: on, all six themes, one shared switch, 5-minute default delay (Dan agreed).
 
 ### Yokosuka '86 (`drafts/yokosuka-86.tree-pack.json`)
 
