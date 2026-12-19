@@ -1,7 +1,7 @@
 // Checks every pack in packs/ and index.json against FORMAT.md.
-// Run: node scripts/check.mjs   (no dependencies)
+// Run: node scripts/check.mjs   (no dependencies). With file names, checks just those (drafts).
 import { readFileSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -9,7 +9,7 @@ const ID = /^[a-z0-9][a-z0-9-]{0,30}[a-z0-9]$/;
 const HEX = /^#[0-9a-f]{6}$/i;
 const VER = /^\d+\.\d+\.\d+$/;
 const COLORS = ['bg', 'surface', 'text', 'accent', 'muted', 'border'];
-const EFFECTS = ['particles', 'light', 'overlay', 'glow', 'sheen'];
+const EFFECTS = ['particles', 'light', 'overlay', 'glow', 'sheen', 'bevel', 'scrollbars', 'titlebar', 'screensaver'];
 const GLOW_TARGETS = ['text', 'links', 'cursor'];
 
 let problems = 0, warnings = 0;
@@ -41,6 +41,23 @@ function checkEffect(where, e) {
   if (!EFFECTS.includes(e.type)) { fail(where, `unknown effect type "${e.type}" (apps will skip it)`); return; }
   if (e.switch !== undefined && (typeof e.switch !== 'string' || !e.switch || e.switch.length > 24)) fail(where, 'switch should be a label up to 24 characters');
   if (e.on !== undefined && typeof e.on !== 'boolean') fail(where, 'on should be true or false');
+  if (e.choice !== undefined) {
+    if (!e.switch) fail(where, 'a choice needs a switch');
+    if (typeof e.choice !== 'string' || !e.choice || e.choice.length > 24 || e.choice === 'off') fail(where, 'choice should be a label up to 24 characters, not "off"');
+  }
+  const hexes = (...ks) => { for (const k of ks) if (e[k] !== undefined && !HEX.test(e[k])) fail(where, `${k} should be #rrggbb`); };
+  if (e.type === 'bevel') hexes('light', 'shadow', 'dark');
+  if (e.type === 'scrollbars') hexes('face', 'light', 'shadow', 'dark', 'arrows');
+  if (e.type === 'titlebar') {
+    if (!['windows', 'mac'].includes(e.style)) fail(where, 'style should be "windows" or "mac"');
+    hexes('color', 'fade', 'text', 'stripes');
+  }
+  if (e.type === 'screensaver') {
+    if (e.style !== 'stars') fail(where, 'style should be "stars"');
+    hexes('color');
+    checkNumbers(where, e, { density: [0.2, 3], speed: [0.2, 3], size: [0.2, 3] });
+    if (e.fps !== undefined && !(e.fps === 0 || inRange(e.fps, 6, 30))) fail(where, 'fps should be 0 (smooth) or 6–30');
+  }
   if (e.type === 'particles') {
     if (e.color !== undefined && !HEX.test(e.color)) fail(where, 'color should be #rrggbb');
     checkNumbers(where, e, { opacity: [0.2, 3], density: [0.2, 3], speed: [0.2, 3], length: [0.2, 3], slant: [-0.5, 0.5] });
@@ -68,13 +85,13 @@ function checkEffect(where, e) {
   }
 }
 
-function checkPack(file) {
+function checkPack(file, given = false) {
   const where = file;
   let p;
-  try { p = JSON.parse(readFileSync(join(root, 'packs', file), 'utf8')); } catch (err) { fail(where, 'not valid JSON: ' + err.message); return null; }
+  try { p = JSON.parse(readFileSync(given ? file : join(root, 'packs', file), 'utf8')); } catch (err) { fail(where, 'not valid JSON: ' + err.message); return null; }
   if (p.treePack !== 1) fail(where, 'treePack should be 1');
   if (!ID.test(p.id ?? '')) fail(where, 'id should be 2–32 lowercase letters, digits or hyphens');
-  if (file !== `${p.id}.tree-pack.json`) fail(where, `file should be named ${p.id}.tree-pack.json`);
+  if (basename(file) !== `${p.id}.tree-pack.json`) fail(where, `file should be named ${p.id}.tree-pack.json`);
   if (typeof p.name !== 'string' || !p.name || p.name.length > 24) fail(where, 'name should be 1–24 characters');
   if (!VER.test(p.version ?? '')) fail(where, 'version should look like 1.0.0');
   if (typeof p.description !== 'string' || !p.description.trim()) fail(where, 'description is missing: one short line, like "Cold steel blue, chrome, molten iron and machine vision."');
@@ -98,9 +115,31 @@ function checkPack(file) {
     if (t.colors?.selection !== undefined && !HEX.test(t.colors.selection)) fail(tw, 'colors.selection should be #rrggbb');
     if ((t.effects ?? []).length > 6) fail(tw, 'at most 6 effects');
     (t.effects ?? []).forEach((e, i) => checkEffect(`${tw} effect ${i + 1} (${e.type})`, e));
+    const fx = t.effects ?? [];
+    for (const label of new Set(fx.filter(e => e.switch).map(e => e.switch))) {
+      const same = fx.filter(e => e.switch === label), withChoice = same.filter(e => e.choice !== undefined);
+      if (withChoice.length && withChoice.length !== same.length && same.some(e => e.type === withChoice[0].type)) fail(tw, `switch "${label}": give every effect of a choice switch a choice`);
+      if (new Set(withChoice.map(e => e.choice)).size !== withChoice.length) fail(tw, `switch "${label}": a choice is used twice`);
+      if (withChoice.filter(e => e.on).length > 1) fail(tw, `switch "${label}": only one choice can start on`);
+    }
+    if (fx.some(e => e.type === 'scrollbars') && !fx.some(e => e.type === 'bevel')) warn(tw, 'scrollbars only show with a bevel');
+    if (fx.filter(e => e.type === 'screensaver').length > 1) fail(tw, 'one screensaver per theme');
   }
   if (!ids.has(p.everyday)) fail(where, `everyday "${p.everyday}" isn't one of its themes`);
   return p;
+}
+
+// A draft (or any pack file) given on the command line is checked on its own: node scripts/check.mjs drafts/x.tree-pack.json
+const given = process.argv.slice(2);
+if (given.length) {
+  for (const f of given) {
+    const before = problems;
+    const p = checkPack(f, true);
+    if (p && problems === before) console.log(`  ✓ ${f} (${p.themes.length} themes)`);
+  }
+  const w = warnings ? ` ${warnings} warning${warnings > 1 ? 's' : ''} (worth a look, not blocking).` : '';
+  console.log(problems ? `\n${problems} problem${problems > 1 ? 's' : ''}.${w}` : `\nAll good.${w}`);
+  process.exit(problems ? 1 : 0);
 }
 
 console.log('packs/');

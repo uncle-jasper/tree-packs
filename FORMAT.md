@@ -61,11 +61,16 @@ Every effect has a `type`. Any effect can also have:
 | Field | Meaning |
 |---|---|
 | `switch` | A label such as `"falling rain"`. The effect gets an on/off switch under the theme, in the quick panel and in settings. Effects sharing a label share one switch. Without a `switch`, the effect is always on. |
-| `on` | With a `switch`: whether it starts on. Default `false`. |
+| `on` | With a `switch`: whether it starts on. Default `false`. For a choice switch, the choice it starts on. |
+| `choice` | With a `switch`: makes it a **choice switch**. Effects sharing a switch label that each carry a `choice` (up to 24 characters, not `off`) give one switch with the options **off** and each choice, in the order they appear: `'95 flat` / `'98 fade` for the title bar. The effect with `"on": true` is where it starts; none on means it starts off. Only the chosen effect is drawn. |
+
+A **screensaver's** switch is one for the whole pack: turned off in one theme, it's off in all of them. Every other switch belongs to its theme.
 
 Every animated effect pauses while the app is in the background and holds still when the device asks for reduced motion. That's the app's job, not the pack's.
 
-Numbers outside their range are clamped to it. An effect type an app doesn't know is skipped, and the theme still loads with its colors.
+Numbers outside their range are clamped to it. An effect type an app doesn't know is skipped, and the theme still loads with its colors. So is a `style` or a `choice` it doesn't know.
+
+**Newer effects.** From Tree 2.1, Ginkgo 2.1 and the plugin 2.1, an app that skips something in a pack says so in one quiet line under the theme row, once per pack (again after the pack updates): "This pack has effects from a newer version. Update to see them." No dialog. The apps keep the pack file as it came, so after an app update the skipped effects show without installing the pack again.
 
 ### `particles`: falling rain or snow behind the page
 
@@ -140,6 +145,70 @@ Light sits behind the text, never over it.
 |---|---|
 | `colors` | 2–8 colors the headings are painted with, as a band that slides across them |
 | `seconds` | 3–20, how long one slide takes |
+
+### `bevel`: Windows 95 edges on the app's frame
+
+```json
+{ "type": "bevel", "switch": "bevels", "on": true, "light": "#ffffff", "shadow": "#808080", "dark": "#000000" }
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `light` | `#ffffff` | The top-left edge |
+| `shadow` | `#808080` | The inner bottom-right edge |
+| `dark` | `#000000` | The outer bottom-right edge |
+
+Hard 3D edges, 1px each and two deep, on the app's frame, never on the writing. Raised: the window frame and the bar buttons. Sunken: each writing pane (in a `surface`-colored frame a few pixels wide), the file tab and the status bar, split into small fields. Square corners while it's on. Scrollbars become chunky 16px Windows ones: a raised thumb, raised arrow buttons at each end and a checkered track, in the bevel's colors on `surface`. In the Obsidian plugin it's each note's frame only; the sidebars and Obsidian's own title bar keep their look.
+
+### `scrollbars`: other colors for the chunky scrollbars
+
+```json
+{ "type": "scrollbars", "switch": "grey scrollbars", "on": true,
+  "face": "#c0c0c0", "light": "#ffffff", "shadow": "#808080", "dark": "#000000", "arrows": "#000000" }
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `face` | the theme's `surface` | Thumb, buttons and track |
+| `light`, `shadow`, `dark` | the bevel's | The scrollbar's own edges |
+| `arrows` | the theme's `text` | The arrows on the buttons |
+
+For a theme whose frame color would hide them, like the classic grey scrollbars on a navy desktop. Only does anything while a `bevel` is on.
+
+### `titlebar`: the top bar becomes a window title bar
+
+```json
+{ "type": "titlebar", "switch": "title bar", "choice": "'95 flat", "on": true, "style": "windows", "color": "#000080" }
+{ "type": "titlebar", "switch": "title bar", "choice": "'98 fade", "style": "windows", "color": "#000080", "fade": "#1084d0" }
+{ "type": "titlebar", "switch": "title bar", "on": true, "style": "mac", "stripes": "#a9a9b4" }
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `style` | (required) | `windows` or `mac` |
+| `color` | `#000080` | Windows: the bar's color |
+| `fade` | none | Windows: a second color the bar fades into, left to right (Windows 98). Without it the bar is flat (Windows 95). |
+| `text` | `#ffffff` | Windows: the file name, in bold |
+| `stripes` | a darker shade of `surface` | Mac: the horizontal pinstripes |
+
+The bar keeps its own colors, so the theme's palette stays as it is. **Windows**: the file name bold on the bar color, the bar's buttons small raised grey ones like the window controls (classic grey, always). **Mac**: pinstripes on `surface`, the file name centered on a plain patch, the buttons outlined. In the Obsidian plugin it's each note's header.
+
+### `screensaver`: stars after a while with nothing done
+
+```json
+{ "type": "screensaver", "style": "stars", "switch": "screensaver", "on": true, "fps": 15 }
+```
+
+| Field | Range | Default | Meaning |
+|---|---|---|---|
+| `style` | `stars` | (required) | White pixel stars flying out from the center |
+| `color` | `#rrggbb` | `#ffffff` | The stars |
+| `density` | 0.2–3 | 1 | How many stars |
+| `speed` | 0.2–3 | 1 | How fast they fly |
+| `size` | 0.2–3 | 1 | How big they are: 1 to 3 pixels at 1, nearer ones bigger and brighter |
+| `fps` | 0, or 6–30 | 0 | Frames a second. 15 is the chunky stutter of an old PC; 0 is smooth. |
+
+When nobody has typed, clicked, tapped or moved the mouse for a while, the whole window fades to black and the stars fly. Any key, click or touch brings the writing back, and that first key isn't typed. How long it waits is the person's setting in each app, not the pack's: 1, 2, 5, 10 or 15 minutes, 5 by default. Its switch is one for the whole pack. It covers the writing, but only while nobody is writing. Holds still under reduced motion, and pauses while the app is in the background.
 
 ## The shelf index
 
