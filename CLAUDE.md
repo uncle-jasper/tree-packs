@@ -55,7 +55,7 @@ Change the file, raise `version` (patch for color tweaks, minor for new themes o
 | Los Angeles `los-angeles` | june gloom, griffith park, dodger blue, malibu sunset, **downtown skyline**, century city | Dan's LA, morning into night, most palettes from his photos. june gloom, griffith park, dodger blue plain (dodger blue is #004B85, a step darker than the official #005A9C, Dan's pick); malibu sunset: red sky wash from the top, gold from the bottom; downtown skyline: amber city glow from the bottom; century city: tungsten glow from the top | 1.0.0 |
 | Pacific `pacific` | low tide, sea glass, shallows, **open water**, kelp forest, the deep | Beach to the deep, every grey leaning aqua. low tide is the one warm theme, tied back by its sea-glass accent. sea glass took four tries: Dan found the first too close to Classic's sage; bluer steps read as sky; final is the original nudged half a step toward green-blue. shallows: sunlight wash from the top; the deep: marine snow (tiny, faint, slow `snow` particles, off by default). Others plain | 1.0.0 |
 
-**In progress:** Desktop '95 `desktop-95` (`drafts/`), '90s Windows and Mac desktops, waiting on the bevel effect. Yokosuka '86 `yokosuka-86` (`drafts/`), Dan's Shenmue pack, set aside to pick up again. Quiet `quiet` (`drafts/`), minimal plain themes, on hold. See "Drafts" below.
+**In progress:** Desktop '95 `desktop-95` (`drafts/`), '90s Windows and Mac desktops, waiting on the bevel, title bar and screensaver effects. Yokosuka '86 `yokosuka-86` (`drafts/`), Dan's Shenmue pack, set aside to pick up again. Quiet `quiet` (`drafts/`), minimal plain themes, on hold. See "Drafts" below.
 
 Built into the apps, not here: **Classic** (parchment, paper, ash, sage, dark, moss, slate, custom 1–3) and, for now, **Retro** (game boy, moonwalker, terminal with crt, amber crt, doogie journal). Retro moves here once the effects can do everything its themes need.
 
@@ -73,7 +73,11 @@ For Desktop '95 (Dan: "so good", wants it requested):
 
 - **Bevels**: hard Windows 95-style 3D edges on the app's frame, never on the writing. Raised: the window frame and the bar buttons (save, open, split). Sunken: each writing pane, sitting in a surface-colored frame a few pixels wide; the file tab; the status bar, split into small sunken fields. Square corners while it's on. Each edge is 1px, two deep. A theme gives three colors: `light` (the top-left edge), `shadow` (inner bottom-right) and `dark` (outer bottom-right). Possible shape: `{ "type": "bevel", "light": "#ffffff", "shadow": "#808080", "dark": "#000000" }`. Mock-up (bevels switch): https://claude.ai/artifact/96ddy8QSQsX14odXnkKni5
   - **Chunky scrollbars** go with it (Dan asked): wide grey scrollbars with a raised thumb, raised arrow buttons at each end and the checkered track, in the bevel's colors. Today a pack can only mark a theme `light` for light scrollbars.
+  - **Grey scrollbars**: optional scrollbar colors (face, the three edges, arrows) for a theme whose frame color would hide them. desktop and title bar use the classic grey set, behind a switch, on.
+  - Defaults for Desktop '95: bevels on for the four Windows themes, off for periwinkle and stickies (System 7 was flat; keeps the pack's plain themes).
   - Needs a `FORMAT.md` addition and one update in each app. May also help Retro later.
+- **Title bar**: the top bar (file name, save, open, split) becomes a window title bar, with its own colors so the theme's palette stays as it is. Dan loves it. Two styles: **Windows**, the file name bold white on the bar color, save, open and split as small raised grey buttons like the window controls; **Mac**, horizontal pinstripes in a darker shade of the bar color, the file name centered on a plain patch. The status bar stays as it is. Windows themes offer a choice, **off / '95 flat / '98 fade** (fading left to right into a second color, `#1084d0` on all four); Dan wants that choice. That needs a choice switch, which the format doesn't have yet (switches are on/off). Mac themes: off / on. Colors in the preview: navy `#000080` (title bar: `#00006a`) for Windows, stripes `#a9a9b4` (periwinkle) and `#c9c27a` (stickies) for Mac.
+- **Starfield screensaver**: Dan loves it. When nobody has typed, tapped or moved the mouse for a while, the screen fades to black and white pixel stars fly out from the center. Any key or touch brings the writing back; that first key shouldn't type. It must be **switchable**, with a **delay the person sets** before it starts (an app setting, say 1, 2, 5, 10 or 15 minutes). Probably a `stars` style for `particles` plus an "only when idle" setting. Holds still under reduced motion. It covers the writing, but only while nobody is writing: an exception to "never over the writing" that Dan approved.
 
 Not an effect, but an app setting Dan wants:
 
@@ -92,7 +96,7 @@ Not an effect, but an app setting Dan wants:
 - **periwinkle**: the Mac wallpaper `#8a9ce8` as the page, platinum bars, black lines.
 - **stickies**: note yellow `#ffffcc`, black lines.
 
-Windows themes draw lines in bevel grey, Mac themes in black. Dropped: platinum (too close to Classic), eggplant (not from the screenshots), simpletext. Waiting on the **Bevels** effect request: notepad and dialog only really work with bevels, so the pack waits for it. Each theme's bevel colors are in the preview.
+Windows themes draw lines in bevel grey, Mac themes in black. Dropped: platinum (too close to Classic), eggplant (not from the screenshots), simpletext. Waiting on the **Bevels**, **Title bar** and **Starfield screensaver** effect requests: notepad and dialog only really work with bevels, so the pack waits for them. Each theme's bevel and title-bar colors are in the preview. Open: the screensaver's default (on or off) and which themes have it; the title bar's default style.
 
 ### Yokosuka '86 (`drafts/yokosuka-86.tree-pack.json`)
 
