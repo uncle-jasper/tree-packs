@@ -1,0 +1,44 @@
+{
+  "treePack": 1,
+  "id": "desktop-95",
+  "name": "Desktop '95",
+  "version": "0.1.0",
+  "description": "Window grey, teal desktops, title-bar navy and sticky notes.",
+  "everyday": "notepad",
+  "themes": [
+    {
+      "id": "notepad",
+      "name": "notepad",
+      "light": true,
+      "colors": { "bg": "#ffffff", "surface": "#c0c0c0", "text": "#000000", "accent": "#000080", "muted": "#808080", "border": "#808080" }
+    },
+    {
+      "id": "dialog",
+      "name": "dialog",
+      "light": true,
+      "colors": { "bg": "#c0c0c0", "surface": "#dfdfdf", "text": "#000000", "accent": "#000080", "muted": "#5a5a5a", "border": "#808080" }
+    },
+    {
+      "id": "desktop",
+      "name": "desktop",
+      "colors": { "bg": "#008080", "surface": "#000080", "text": "#ffffff", "accent": "#ffffcc", "muted": "#a8d8d8", "border": "#006666" }
+    },
+    {
+      "id": "title-bar",
+      "name": "title bar",
+      "colors": { "bg": "#000080", "surface": "#00006a", "text": "#ffffff", "accent": "#a6caf0", "muted": "#7f8fd0", "border": "#1a1a9a" }
+    },
+    {
+      "id": "periwinkle",
+      "name": "periwinkle",
+      "light": true,
+      "colors": { "bg": "#8a9ce8", "surface": "#dddddd", "text": "#000000", "accent": "#1c2270", "muted": "#3a4680", "border": "#000000", "selection": "#b3bff0" }
+    },
+    {
+      "id": "stickies",
+      "name": "stickies",
+      "light": true,
+      "colors": { "bg": "#ffffcc", "surface": "#efef9e", "text": "#000000", "accent": "#6a5600", "muted": "#8a8458", "border": "#000000" }
+    }
+  ]
+}

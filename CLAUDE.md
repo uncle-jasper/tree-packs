@@ -55,7 +55,7 @@ Change the file, raise `version` (patch for color tweaks, minor for new themes o
 | Los Angeles `los-angeles` | june gloom, griffith park, dodger blue, malibu sunset, **downtown skyline**, century city | Dan's LA, morning into night, most palettes from his photos. june gloom, griffith park, dodger blue plain (dodger blue is #004B85, a step darker than the official #005A9C, Dan's pick); malibu sunset: red sky wash from the top, gold from the bottom; downtown skyline: amber city glow from the bottom; century city: tungsten glow from the top | 1.0.0 |
 | Pacific `pacific` | low tide, sea glass, shallows, **open water**, kelp forest, the deep | Beach to the deep, every grey leaning aqua. low tide is the one warm theme, tied back by its sea-glass accent. sea glass took four tries: Dan found the first too close to Classic's sage; bluer steps read as sky; final is the original nudged half a step toward green-blue. shallows: sunlight wash from the top; the deep: marine snow (tiny, faint, slow `snow` particles, off by default). Others plain | 1.0.0 |
 
-**In progress:** Yokosuka '86 `yokosuka-86` (`drafts/`), Dan's Shenmue pack, set aside to pick up again. Quiet `quiet` (`drafts/`), minimal plain themes, on hold. See "Drafts" below.
+**In progress:** Desktop '95 `desktop-95` (`drafts/`), '90s Windows and Mac desktops, waiting on the bevel effect. Yokosuka '86 `yokosuka-86` (`drafts/`), Dan's Shenmue pack, set aside to pick up again. Quiet `quiet` (`drafts/`), minimal plain themes, on hold. See "Drafts" below.
 
 Built into the apps, not here: **Classic** (parchment, paper, ash, sage, dark, moss, slate, custom 1–3) and, for now, **Retro** (game boy, moonwalker, terminal with crt, amber crt, doogie journal). Retro moves here once the effects can do everything its themes need.
 
@@ -69,11 +69,30 @@ Retro's looks are drawn by each app's own code today. These effects would let Re
 - **CRT screen shape**: the curved-screen edges and brighter rim of the CRT look.
 - **Phosphor bloom**: a softer, wider glow than `glow`, for moonwalker and the CRT themes. May turn out to be `glow` with a larger range.
 
+For Desktop '95 (Dan: "so good", wants it requested):
+
+- **Bevels**: hard Windows 95-style 3D edges on the app's frame, never on the writing. Raised: the window frame and the bar buttons (save, open, split). Sunken: each writing pane, sitting in a surface-colored frame a few pixels wide; the file tab; the status bar, split into small sunken fields. Square corners while it's on. Each edge is 1px, two deep. A theme gives three colors: `light` (the top-left edge), `shadow` (inner bottom-right) and `dark` (outer bottom-right). Possible shape: `{ "type": "bevel", "light": "#ffffff", "shadow": "#808080", "dark": "#000000" }`. Mock-up (bevels switch): https://claude.ai/artifact/96ddy8QSQsX14odXnkKni5
+  - **Chunky scrollbars** go with it (Dan asked): wide grey scrollbars with a raised thumb, raised arrow buttons at each end and the checkered track, in the bevel's colors. Today a pack can only mark a theme `light` for light scrollbars.
+  - Needs a `FORMAT.md` addition and one update in each app. May also help Retro later.
+
 Not an effect, but an app setting Dan wants:
 
 - **Background light switch**: one switch in each app's settings that turns off every `light` effect (spots and streaks) in every pack, whatever the pack says. Backgrounds only: text glow, particles, sheen and overlays stay as they are, since the distracting ones already have their own switches. No pack or format change needed.
 
 ## Drafts
+
+### Desktop '95 (`drafts/desktop-95.tree-pack.json`)
+
+'90s windowed desktops: Windows 95/98 and Mac OS 7/8. Text-mode screens and CRTs stay in Retro, so no DOS blue or green-on-black here. Colors sampled from Dan's screenshots at full strength. The first round, with softened greys, "didn't scream 90s". Description: "Window grey, teal desktops, title-bar navy and sticky notes." Preview: https://claude.ai/artifact/96ddy8QSQsX14odXnkKni5 (uses a free Fixedsys recreation; packs don't set fonts, Dan uses his DOS font).
+
+- **notepad** (everyday): white page, `#c0c0c0` bars, navy `#000080` links.
+- **dialog**: window grey as the page, `#dfdfdf` bars.
+- **desktop**: true wallpaper teal `#008080`, navy bars, pale yellow links. White text is 4.8:1; Dan chose the true teal over a deeper `#005f5f` (7.5:1). Its checker warning is expected.
+- **title bar**: navy page, sky-blue `#a6caf0` links (the Windows 98 bar fade). Replaced simpletext, which was too close to notepad. Open: an optional broad blue wash from the top (light, `#1084d0`), not yet decided. Check it against Retro's doogie journal.
+- **periwinkle**: the Mac wallpaper `#8a9ce8` as the page, platinum bars, black lines.
+- **stickies**: note yellow `#ffffcc`, black lines.
+
+Windows themes draw lines in bevel grey, Mac themes in black. Dropped: platinum (too close to Classic), eggplant (not from the screenshots), simpletext. Waiting on the **Bevels** effect request: notepad and dialog only really work with bevels, so the pack waits for it. Each theme's bevel colors are in the preview.
 
 ### Yokosuka '86 (`drafts/yokosuka-86.tree-pack.json`)
 
