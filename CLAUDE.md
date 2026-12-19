@@ -7,7 +7,7 @@ This repo is Dan's pack studio and the shelf the apps install from. Theme packs 
 - **Never touch the app repos from here** (`tree`, `ginkgo`, `tree-obsidian`). A pack must never need an app change. If a pack idea needs an effect the apps don't have, write it under "Effect requests" below and tell Dan. Don't build it here.
 - **A pack file is data only.** Colors, names and effect settings, exactly as `FORMAT.md` describes. Never code, CSS, HTML or links.
 - **IDs never change.** Pack and theme IDs are what people's saved settings point at. Rename the `name`, never the `id`. Removing a theme from a published pack breaks anyone using it, so retire themes only with Dan's say-so.
-- **Run `node scripts/check.mjs` before every commit.** It must say "All good." Treat its warnings as real: text should be 7:1 against the background for long writing, links 4.5:1. Loud themes may stay below 7:1 if Dan accepts it: HUD's red (`#ff5a48`, 6.5:1) is his choice, after comparing it with a brighter `#ff6a56`. Its checker warning is expected.
+- **Run `node scripts/check.mjs` before every commit.** It must say "All good." Treat its warnings as real: text should be 7:1 against the background for long writing, links 4.5:1. Loud themes may stay below 7:1 if Dan accepts it: HUD's red (`#ff5a48`, 6.5:1) is his choice, after comparing it with a brighter `#ff6a56`. So is Desktop '95's true teal desktop (white text 4.8:1). Their checker warnings are expected.
 - **Show before you publish.** Dan decides by looking. Build a preview (an Artifact page with Tree-style windows, like the Rain and Judgment Day study pages) and iterate there. The pack file is written once the look is agreed.
 - Dan isn't a programmer. Talk about looks and choices, not code. He has strong aesthetic instincts: treat "this feels off" as a requirement.
 
@@ -54,8 +54,10 @@ Change the file, raise `version` (patch for color tweaks, minor for new themes o
 | Noir `noir` | late edition, **nitrate**, smoke room, wet asphalt, alley | all greyscale, faint warm-silver tint, accent is the brightest white. late edition and nitrate plain; smoke room: faint text bloom; wet asphalt: lamplight wash from the top, reflection from the bottom, falling rain (on), like downpour; alley: black vignette | 1.0.0 |
 | Los Angeles `los-angeles` | june gloom, griffith park, dodger blue, malibu sunset, **downtown skyline**, century city | Dan's LA, morning into night, most palettes from his photos. june gloom, griffith park, dodger blue plain (dodger blue is #004B85, a step darker than the official #005A9C, Dan's pick); malibu sunset: red sky wash from the top, gold from the bottom; downtown skyline: amber city glow from the bottom; century city: tungsten glow from the top | 1.0.0 |
 | Pacific `pacific` | low tide, sea glass, shallows, **open water**, kelp forest, the deep | Beach to the deep, every grey leaning aqua. low tide is the one warm theme, tied back by its sea-glass accent. sea glass took four tries: Dan found the first too close to Classic's sage; bluer steps read as sky; final is the original nudged half a step toward green-blue. shallows: sunlight wash from the top; the deep: marine snow (tiny, faint, slow `snow` particles, off by default). Others plain | 1.0.0 |
+| Desktop '95 `desktop-95` | **notepad**, dialog, desktop, title bar, periwinkle, stickies | '90s Windows 95/98 and Mac OS 7/8 desktops, colors sampled from Dan's screenshots at full strength. Windows themes: bevels on, title bar off / '95 flat (default) / '98 fade into `#1084d0`; desktop and title bar also grey scrollbars (on). Mac themes (periwinkle, stickies): pinstripe title bar on, bevels off (System 7 was flat). Starfield screensaver on all six (one switch for the pack, 15 fps). desktop is the true wallpaper teal `#008080` (Dan's pick over `#005f5f`). Dropped along the way: platinum (too close to Classic), eggplant, simpletext. Still open: an optional broad blue wash from the top for title bar |  1.0.0, needs Tree 2.1, Ginkgo 2.1, plugin 2.1 for its effects |
 
-**In progress:** Desktop '95 `desktop-95` (`drafts/`), '90s Windows and Mac desktops. Its effects are built (Tree 2.1, Ginkgo 2.1, plugin 2.1), not yet released; the pack waits for Dan's look in the apps. Yokosuka '86 `yokosuka-86` (`drafts/`), Dan's Shenmue pack, set aside to pick up again. Quiet `quiet` (`drafts/`), minimal plain themes, on hold. See "Drafts" below.
+
+**In progress:** Yokosuka '86 `yokosuka-86` (`drafts/`), Dan's Shenmue pack, set aside to pick up again. Quiet `quiet` (`drafts/`), minimal plain themes, on hold. See "Drafts" below.
 
 Built into the apps, not here: **Classic** (parchment, paper, ash, sage, dark, moss, slate, custom 1–3) and, for now, **Retro** (game boy, moonwalker, terminal with crt, amber crt, doogie journal). Retro moves here once the effects can do everything its themes need.
 
@@ -76,19 +78,6 @@ Not an effect, but app behavior Dan wants:
 - **Background light switch**: one switch in each app's settings that turns off every `light` effect (spots and streaks) in every pack, whatever the pack says. Backgrounds only: text glow, particles, sheen and overlays stay as they are, since the distracting ones already have their own switches. No pack or format change needed.
 
 ## Drafts
-
-### Desktop '95 (`drafts/desktop-95.tree-pack.json`)
-
-'90s windowed desktops: Windows 95/98 and Mac OS 7/8. Text-mode screens and CRTs stay in Retro, so no DOS blue or green-on-black here. Colors sampled from Dan's screenshots at full strength. The first round, with softened greys, "didn't scream 90s". Description: "Window grey, teal desktops, title-bar navy and sticky notes." Preview: https://claude.ai/artifact/96ddy8QSQsX14odXnkKni5 (uses a free Fixedsys recreation; packs don't set fonts, Dan uses his DOS font).
-
-- **notepad** (everyday): white page, `#c0c0c0` bars, navy `#000080` links.
-- **dialog**: window grey as the page, `#dfdfdf` bars.
-- **desktop**: true wallpaper teal `#008080`, navy bars, pale yellow links. White text is 4.8:1; Dan chose the true teal over a deeper `#005f5f` (7.5:1). Its checker warning is expected.
-- **title bar**: navy page, sky-blue `#a6caf0` links (the Windows 98 bar fade). Replaced simpletext, which was too close to notepad. Open: an optional broad blue wash from the top (light, `#1084d0`), not yet decided. Check it against Retro's doogie journal.
-- **periwinkle**: the Mac wallpaper `#8a9ce8` as the page, platinum bars, black lines.
-- **stickies**: note yellow `#ffffcc`, black lines.
-
-Windows themes draw lines in bevel grey, Mac themes in black. Dropped: platinum (too close to Classic), eggplant (not from the screenshots), simpletext. The bevel, title bar and screensaver effects are in the draft (0.2.0), with the colors from the preview: Windows bevels `#ffffff`/`#808080`/`#000000` (desktop `#4a4ad8`/`#000048`/`#000000`, title bar `#3e3ec8`/`#00003c`/`#000000`, both with grey scrollbars on), Mac bevels off (periwinkle `#ffffff`/`#999999`/`#000000`, stickies `#ffffee`/`#b3ab5c`/`#000000`). Check one draft with `node scripts/check.mjs drafts/desktop-95.tree-pack.json`. Title bar defaults to '95 flat (Mac themes: pinstripes on). Screensaver: on, all six themes, one shared switch, 5-minute default delay (Dan agreed).
 
 ### Yokosuka '86 (`drafts/yokosuka-86.tree-pack.json`)
 
