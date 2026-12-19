@@ -96,7 +96,7 @@ Not an effect, but an app setting Dan wants:
 - **periwinkle**: the Mac wallpaper `#8a9ce8` as the page, platinum bars, black lines.
 - **stickies**: note yellow `#ffffcc`, black lines.
 
-Windows themes draw lines in bevel grey, Mac themes in black. Dropped: platinum (too close to Classic), eggplant (not from the screenshots), simpletext. Waiting on the **Bevels**, **Title bar** and **Starfield screensaver** effect requests: notepad and dialog only really work with bevels, so the pack waits for them. Each theme's bevel and title-bar colors are in the preview. Title bar defaults to '95 flat (Mac themes: pinstripes on). Open: the screensaver's default (on or off) and which themes have it.
+Windows themes draw lines in bevel grey, Mac themes in black. Dropped: platinum (too close to Classic), eggplant (not from the screenshots), simpletext. Waiting on the **Bevels**, **Title bar** and **Starfield screensaver** effect requests: notepad and dialog only really work with bevels, so the pack waits for them. Each theme's bevel and title-bar colors are in the preview. Title bar defaults to '95 flat (Mac themes: pinstripes on). Screensaver: on, all six themes, one shared switch, 5-minute default delay (Dan agreed).
 
 ### Yokosuka '86 (`drafts/yokosuka-86.tree-pack.json`)
 
